@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Viaje a Mendoza · Marzo 2027</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #f3f6f9; }
+    .tab-active { color: #00778b; border-bottom: 3px solid #00778b; font-weight: 700; }
+    .tab-inactive { color: #64748b; border-bottom: 3px solid transparent; }
+  </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-[#0b1f3a] text-white px-5 pt-6 pb-5 shadow-md">
+    <div class="max-w-lg mx-auto">
+      <div class="flex items-center justify-between">
+        <span class="text-xs font-semibold uppercase tracking-widest text-teal-300">Viaje en Familia</span>
+        <span class="bg-white/10 text-xs px-2.5 py-1 rounded-full">3 pasajeros</span>
+      </div>
+      <h1 class="text-2xl font-extrabold mt-1">Buenos Aires ⇄ Mendoza</h1>
+      <p class="text-sm text-slate-300 mt-0.5">Jue 04 mar. 2027 – Dom 07 mar. 2027</p>
+    </div>
+  </header>
+
+  <!-- Navegación por pestañas (optimizada para celular) -->
+  <nav class="bg-white border-b border-slate-200 sticky top-0 z-10 shadow-sm">
+    <div class="max-w-lg mx-auto flex text-xs sm:text-sm">
+      <button onclick="switchTab('vuelos')" id="btn-vuelos" class="flex-1 py-3.5 text-center tab-active transition">
+        ✈️ Vuelos
+      </button>
+      <button onclick="switchTab('equipaje')" id="btn-equipaje" class="flex-1 py-3.5 text-center tab-inactive transition">
+        🎒 Equipaje
+      </button>
+      <button onclick="switchTab('alojamiento')" id="btn-alojamiento" class="flex-1 py-3.5 text-center tab-inactive transition">
+        🏨 Alojamiento
+      </button>
+      <button onclick="switchTab('itinerario')" id="btn-itinerario" class="flex-1 py-3.5 text-center tab-inactive transition">
+        🗺️ Itinerario
+      </button>
+    </div>
+  </nav>
+
+  <!-- Contenido principal -->
+  <main class="max-w-lg w-full mx-auto px-4 py-5 flex-1">
+
+    <!-- SECCIÓN VUELOS -->
+    <section id="tab-vuelos" class="space-y-4">
+
+      <!-- Tarjeta Código de Reserva -->
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 flex items-center justify-between">
+        <div>
+          <p class="text-xs font-medium text-slate-500 uppercase tracking-wider">Código de reserva · JetSMART</p>
+          <p class="text-2xl font-extrabold tracking-widest text-[#0b1f3a] mt-0.5" id="pnr-code">V94Z6Z</p>
+        </div>
+        <button onclick="copiarCodigo()" class="bg-[#00778b] hover:bg-[#005f70] active:scale-95 text-white text-xs font-semibold px-4 py-2.5 rounded-xl transition shadow-sm" id="btn-copiar">
+          Copiar
+        </button>
+      </div>
+
+      <!-- Vuelo de Ida -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+        <div class="bg-teal-50 px-4 py-2.5 flex items-center justify-between border-b border-teal-100">
+          <div class="flex items-center gap-2">
+            <span class="bg-[#00778b] text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full uppercase">Ida</span>
+            <span class="text-sm font-bold text-slate-800">Jue 04 mar. 2027</span>
+          </div>
+          <span class="text-xs font-semibold text-teal-800">Vuelo JA3626</span>
+        </div>
+
+        <div class="p-4">
+          <div class="flex items-center justify-between">
+            <div class="text-left">
+              <p class="text-2xl font-extrabold text-[#0b1f3a]">15:30</p>
+              <p class="text-sm font-bold text-slate-700">EZE</p>
+              <p class="text-xs text-slate-500 leading-tight">Buenos Aires<br>Ezeiza</p>
+            </div>
+
+            <div class="flex-1 px-3 flex flex-col items-center">
+              <span class="text-[11px] font-medium text-teal-700 mb-1">Directo</span>
+              <div class="w-full flex items-center">
+                <div class="h-2 w-2 rounded-full bg-[#00778b]"></div>
+                <div class="flex-1 border-t-2 border-dashed border-slate-300"></div>
+                <span class="text-sm text-[#00778b] mx-1">✈</span>
+                <div class="flex-1 border-t-2 border-dashed border-slate-300"></div>
+                <div class="h-2 w-2 rounded-full bg-[#00778b]"></div>
+              </div>
+              <span class="text-[11px] text-slate-400 mt-1">1 h 55 min</span>
+            </div>
+
+            <div class="text-right">
+              <p class="text-2xl font-extrabold text-[#0b1f3a]">17:25</p>
+              <p class="text-sm font-bold text-slate-700">MDZ</p>
+              <p class="text-xs text-slate-500 leading-tight">Mendoza<br>El Plumerillo</p>
+            </div>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+            <span class="text-slate-500">🕒 Check-in disponible:</span>
+            <span class="font-semibold text-slate-700 bg-slate-100 px-2.5 py-1 rounded-lg">01 mar. 2027</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Vuelo de Vuelta -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+        <div class="bg-amber-50 px-4 py-2.5 flex items-center justify-between border-b border-amber-100">
+          <div class="flex items-center gap-2">
+            <span class="bg-[#0b1f3a] text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full uppercase">Vuelta</span>
+            <span class="text-sm font-bold text-slate-800">Dom 07 mar. 2027</span>
+          </div>
+          <span class="text-xs font-semibold text-slate-700">Vuelo JA3627</span>
+        </div>
+
+        <div class="p-4">
+          <div class="flex items-center justify-between">
+            <div class="text-left">
+              <p class="text-2xl font-extrabold text-[#0b1f3a]">23:21</p>
+              <p class="text-sm font-bold text-slate-700">MDZ</p>
+              <p class="text-xs text-slate-500 leading-tight">Mendoza<br>El Plumerillo</p>
+            </div>
+
+            <div class="flex-1 px-3 flex flex-col items-center">
+              <span class="text-[11px] font-medium text-teal-700 mb-1">Directo</span>
+              <div class="w-full flex items-center">
+                <div class="h-2 w-2 rounded-full bg-[#0b1f3a]"></div>
+                <div class="flex-1 border-t-2 border-dashed border-slate-300"></div>
+                <span class="text-sm text-[#0b1f3a] mx-1">✈</span>
+                <div class="flex-1 border-t-2 border-dashed border-slate-300"></div>
+                <div class="h-2 w-2 rounded-full bg-[#0b1f3a]"></div>
+              </div>
+              <span class="text-[11px] text-slate-400 mt-1">1 h 41 min</span>
+            </div>
+
+            <div class="text-right">
+              <p class="text-2xl font-extrabold text-[#0b1f3a]">
+                01:02<sup class="text-xs font-bold text-amber-600 ml-0.5">+1</sup>
+              </p>
+              <p class="text-sm font-bold text-slate-700">AEP</p>
+              <p class="text-xs text-slate-500 leading-tight">Buenos Aires<br>Aeroparque</p>
+            </div>
+          </div>
+
+          <!-- Aviso útil sobre el aeropuerto y cambio de día -->
+          <div class="mt-3 bg-amber-50/70 border border-amber-200/70 rounded-xl p-2.5 text-xs text-amber-900">
+            <strong>Importante:</strong> La vuelta aterriza en <strong>Aeroparque (AEP)</strong> —no en Ezeiza— a la madrugada del <strong>lunes 08 mar.</strong> (01:02).
+          </div>
+
+          <div class="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+            <span class="text-slate-500">🕒 Check-in disponible:</span>
+            <span class="font-semibold text-slate-700 bg-slate-100 px-2.5 py-1 rounded-lg">04 mar. 2027</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Botón rápido hacia Equipaje -->
+      <button onclick="switchTab('equipaje')"
+         class="w-full flex items-center justify-between bg-teal-50 hover:bg-teal-100 border border-teal-200 text-[#0b1f3a] font-semibold text-sm px-4 py-3.5 rounded-2xl shadow-sm transition">
+        <span>🎒 Ver reglas de equipaje (Bolso o Mochila pequeña)</span>
+        <span class="text-[#00778b] font-bold">→</span>
+      </button>
+
+      <!-- Botón directo a gestionar reserva -->
+      <a href="https://jetsmart.com/ar/es/administra-tu-viaje" target="_blank" rel="noopener"
+         class="block w-full text-center bg-white hover:bg-slate-50 border border-slate-200 text-[#0b1f3a] font-semibold text-sm py-3 rounded-2xl shadow-sm transition">
+        Ir a "Administra tu viaje" en JetSMART ↗
+      </a>
+
+    </section>
+
+    <!-- SECCIÓN EQUIPAJE -->
+    <section id="tab-equipaje" class="hidden space-y-4">
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100">
+        <div class="flex items-center gap-3 mb-4 pb-3 border-b border-slate-100">
+          <div class="bg-teal-100 text-[#00778b] w-11 h-11 rounded-xl flex items-center justify-center text-2xl">
